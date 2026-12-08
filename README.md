@@ -9,7 +9,13 @@ Browser ──► engine-a :8080   webclient + REST API + invoice example
                                    (also reachable from the host on :8081)
 ```
 
-Multi-engine support has been part of the Community Edition since CIB seven 2.1.0. The example therefore uses the public image `cibseven/cibseven:run-2.2.0`; it works the same way with the Enterprise image (variable `CIBSEVEN_IMAGE` in `.env`).
+Which release introduced what:
+
+- CIB seven 2.1.0: the engine selector in the Webclient. It lists the engines of the one REST API the Webclient is connected to, i.e. several engines in the same server.
+- CIB seven 2.1.3 (CE+ and Enterprise Edition patch release): `cibseven.webclient.engineRest.additionalEngineRest`, which this example uses to connect a separately running engine, including the per-engine `jwtSecret`.
+- CIB seven 2.2.0: first Community Edition release that contains `additionalEngineRest`.
+
+The example therefore uses the public Community Edition image `cibseven/cibseven:run-2.2.0`; it works the same way with the Enterprise image (variable `CIBSEVEN_IMAGE` in `.env`).
 
 ## Getting started
 
